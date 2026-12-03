@@ -38,6 +38,11 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <body data-preview-tone="auto" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token":"d49c0dfeae004452820d7abdf49caafc"}'
+        />
         <AppChrome summary={summary}>{children}</AppChrome>
       </body>
     </html>
