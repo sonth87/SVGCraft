@@ -4,6 +4,7 @@ import '@/styles/shell.css';
 import '@/styles/catalog.css';
 import '@/styles/detail.css';
 import '@/styles/collection.css';
+import Script from 'next/script';
 import AppChrome from '@/features/shell/AppChrome';
 import { getCatalog } from '@/lib/catalog';
 
@@ -38,10 +39,10 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <body data-preview-tone="auto" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
-        <script
-          type="module"
+        <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token":"d49c0dfeae004452820d7abdf49caafc"}'
+          strategy="afterInteractive"
         />
         <AppChrome summary={summary}>{children}</AppChrome>
       </body>
